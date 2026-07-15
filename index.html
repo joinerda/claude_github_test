@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIR Model Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>SIR Epidemic Model Simulator</h1>
+    <p class="subtitle">
+      Susceptible &rarr; Infected &rarr; Removed. Adjust the parameters and watch the epidemic curve respond.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-label="Model controls">
+      <h2>Parameters</h2>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="beta">Transmission rate (&beta;)</label>
+          <output id="beta-val">0.30</output>
+        </div>
+        <input type="range" id="beta" min="0" max="1" step="0.01" value="0.30" />
+        <p class="hint">Effective contacts per person per day that lead to transmission.</p>
+      </div>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="gamma">Recovery rate (&gamma;)</label>
+          <output id="gamma-val">0.10</output>
+        </div>
+        <input type="range" id="gamma" min="0.01" max="1" step="0.01" value="0.10" />
+        <p class="hint">Fraction of infected who recover per day. Mean infectious period = 1/&gamma; days.</p>
+      </div>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="population">Population (N)</label>
+          <output id="population-val">1,000</output>
+        </div>
+        <input type="range" id="population" min="100" max="1000000" step="100" value="1000" />
+      </div>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="initialInfected">Initial infected (I&#8320;)</label>
+          <output id="initialInfected-val">1</output>
+        </div>
+        <input type="range" id="initialInfected" min="1" max="1000" step="1" value="1" />
+      </div>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="initialRemoved">Initial removed / immune (R&#8320;)</label>
+          <output id="initialRemoved-val">0</output>
+        </div>
+        <input type="range" id="initialRemoved" min="0" max="1000" step="1" value="0" />
+      </div>
+
+      <div class="control">
+        <div class="control-label">
+          <label for="days">Simulation length (days)</label>
+          <output id="days-val">160</output>
+        </div>
+        <input type="range" id="days" min="10" max="730" step="10" value="160" />
+      </div>
+
+      <div class="derived">
+        <div class="stat">
+          <span class="stat-label">Basic reproduction number R&#8320;</span>
+          <span class="stat-value" id="r0">3.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Infectious period</span>
+          <span class="stat-value" id="infPeriod">10.0 days</span>
+        </div>
+      </div>
+
+      <button id="reset" class="reset-btn" type="button">Reset to defaults</button>
+    </section>
+
+    <section class="panel chart-area" aria-label="Epidemic chart">
+      <div class="chart-header">
+        <h2>Epidemic curve</h2>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch swatch-s"></span>Susceptible</span>
+          <span class="legend-item"><span class="swatch swatch-i"></span>Infected</span>
+          <span class="legend-item"><span class="swatch swatch-r"></span>Removed</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="chart" width="900" height="500"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+
+      <div class="summary" id="summary">
+        <div class="summary-card">
+          <span class="summary-label">Peak infected</span>
+          <span class="summary-value" id="peakInfected">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Day of peak</span>
+          <span class="summary-value" id="peakDay">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total ever infected</span>
+          <span class="summary-value" id="totalInfected">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Attack rate</span>
+          <span class="summary-value" id="attackRate">&mdash;</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Model: <code>dS/dt = -&beta;SI/N</code>, <code>dI/dt = &beta;SI/N - &gamma;I</code>, <code>dR/dt = &gamma;I</code>.
+      Integrated with the classic 4th-order Runge&ndash;Kutta method.
+    </p>
+  </footer>
+
+  <script src="sir.js"></script>
+</body>
+</html>
